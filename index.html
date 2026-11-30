@@ -102,9 +102,9 @@ const barkMat=new THREE.MeshStandardMaterial({color:0x554538,roughness:.96});
 const rootMat=new THREE.MeshStandardMaterial({color:0x4b3d31,roughness:1});
 const crownMats=[0x263b2b,0x304631,0x3a5032,0x455b37].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
 const trunkGeo=makeTrunk(),rootGeo=makeRoot();
-const trunkMesh=new THREE.InstancedMesh(trunkGeo,barkMat,620);
-const rootMesh=new THREE.InstancedMesh(rootGeo,rootMat,3720);
-const crownMeshes=[0,1,2,3].map((n)=>new THREE.InstancedMesh(roughCone(81+n),crownMats[n],620));
+const trunkMesh=new THREE.InstancedMesh(trunkGeo,barkMat,800);
+const rootMesh=new THREE.InstancedMesh(rootGeo,rootMat,4800);
+const crownMeshes=[0,1,2,3].map((n)=>new THREE.InstancedMesh(roughCone(81+n),crownMats[n],800));
 const treePositions=[];
 let treeIndex=0,rootIndex=0;
 for(let gx=-850;gx<=1050;gx+=64){
@@ -149,9 +149,9 @@ const beamLight=new THREE.PointLight(0xffd78d,12,110,2);beamLight.position.set(0
 // A small number of low plants and flowers, kept sparse so the forest floor stays open.
 const plantGeo=new THREE.ConeGeometry(.18,.65,5);
 const plantMat=new THREE.MeshStandardMaterial({color:0x71834a,roughness:1});
-const plants=new THREE.InstancedMesh(plantGeo,plantMat,900);
-for(let i=0;i<900;i++){const x=(hash(i,233)-.5)*1600,z=(hash(i,913)-.5)*1600;if(Math.hypot(x,z)<30)continue;dummy.position.set(x,terrainY(x,z)+.25,z);dummy.rotation.set(0,hash(i,51)*Math.PI*2,0);const s=.4+hash(i,12)*1.4;dummy.scale.set(s,s,s);dummy.updateMatrix();plants.setMatrixAt(i,dummy.matrix);}
-scene.add(plants);
+const plants=new THREE.InstancedMesh(plantGeo,plantMat,900);let plantCount=0;
+for(let i=0;i<900;i++){const x=(hash(i,233)-.5)*1600,z=(hash(i,913)-.5)*1600;if(Math.hypot(x,z)<30)continue;dummy.position.set(x,terrainY(x,z)+.25,z);dummy.rotation.set(0,hash(i,51)*Math.PI*2,0);const s=.4+hash(i,12)*1.4;dummy.scale.set(s,s,s);dummy.updateMatrix();plants.setMatrixAt(plantCount++,dummy.matrix);}
+plants.count=plantCount;scene.add(plants);
 
 // Player: first-person, grounded to the terrain, with simple trunk collision.
 const player={x:0,z:24,yaw:Math.PI,pitch:0,vy:0,onGround:true};
