@@ -156,7 +156,7 @@ for(let i=0;i<900;i++){const x=(hash(i,233)-.5)*1600,z=(hash(i,913)-.5)*1600;if(
 plants.count=plantCount;scene.add(plants);
 
 // Player: first-person, grounded to the terrain, with simple trunk collision.
-const player={x:0,z:24,yaw:Math.PI,pitch:0,vy:0,onGround:true};
+const player={x:0,z:24,yaw:0,pitch:0,vy:0,onGround:true};
 camera.position.set(player.x,terrainY(player.x,player.z)+1.7,player.z);
 const keys={};let locked=false,started=false,jumpQueued=false,runTouch=false;
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jumpQueued=true;}});
