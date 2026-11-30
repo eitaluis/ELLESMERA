@@ -7,6 +7,9 @@
 - [x] Branch de reconstrução criada a partir da V30: `alagaesia/ellesmera-rebuild`.
 - [x] Primeiro protótipo independente em `index.html` (HTML único, Three.js 0.160.0, sem assets ou bibliotecas externas adicionais).
 - [x] Correção de capacidade das malhas instanciadas para comportar a distribuição procedural prevista.
+- [x] Otimização mobile: menor densidade de árvores, menos raízes por árvore e geometria de menor detalhe.
+- [x] Controles touch identificados na interface mobile.
+- [x] Prévia HTML servida pela branch `preview-ellesmera-mobile` via raw.githack para revisão no celular.
 - [ ] Validação sintática automatizada no navegador/CI.
 - [ ] Inspeção visual real em desktop.
 - [ ] Inspeção visual real em celular, incluindo joystick, olhar por toque, pulo e corrida.
@@ -30,6 +33,12 @@
 - Ainda não estão presentes Salão do Trono, residências, Menoa, Tialdarí, Forja, Crags, cabana de Oromis, fauna ou interiores.
 - As raízes e copas ainda precisam de refinamento visual após inspeção renderizada.
 - A validação visual e a medição de FPS não foram realizadas nesta etapa; não considerar o protótipo aprovado para modularização até essa verificação.
+
+## Link de prévia para revisão mobile
+
+A prévia de desenvolvimento está em: https://raw.githack.com/eitaluis/ELLESMERA/preview-ellesmera-mobile/index.html
+
+O serviço raw.githack é um espelho de desenvolvimento de terceiros, não o GitHub Pages oficial. Ao abrir HTML, pode apresentar uma tela de confirmação antes de renderizar. A prévia acompanha a branch `preview-ellesmera-mobile`; atualizações futuras do protótipo devem ser feitas nela para atualizar o link.
 
 ## Próximo portão de aprovação
 
