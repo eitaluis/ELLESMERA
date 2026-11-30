@@ -90,10 +90,10 @@ function makeTrunk(){
 function makeRoot(){
  const pts=[new THREE.Vector3(0,0,0),new THREE.Vector3(.4,.08,2.5),new THREE.Vector3(1.4,.025,6),new THREE.Vector3(2.3,-.05,10.5)];
  const curve=new THREE.CatmullRomCurve3(pts);
- return new THREE.TubeGeometry(curve,14,.55,7,false);
+ return new THREE.TubeGeometry(curve,isTouch?9:14,.55,isTouch?5:7,false);
 }
 function roughCone(seed){
- const g=new THREE.ConeGeometry(1,1,18,7, false);
+ const g=new THREE.ConeGeometry(1,1,isTouch?12:18,isTouch?5:7, false);
  const a=g.attributes.position;const rr=rand(seed);
  for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i);const f=1+(rr()-.5)*.11+Math.sin(y*19+x*8+z*9)*.025;a.setXYZ(i,x*f,y,z*f);}
  g.computeVertexNormals();return g;
@@ -107,8 +107,10 @@ const rootMesh=new THREE.InstancedMesh(rootGeo,rootMat,6000);
 const crownMeshes=[0,1,2,3].map((n)=>new THREE.InstancedMesh(roughCone(81+n),crownMats[n],800));
 const treePositions=[];
 let treeIndex=0,rootIndex=0;
-for(let gx=-850;gx<=1050;gx+=64){
- for(let gz=-850;gz<=850;gz+=64){
+const treeSpacing=isTouch?108:64;
+const rootRays=isTouch?4:6;
+for(let gx=-850;gx<=1050;gx+=treeSpacing){
+ for(let gz=-850;gz<=850;gz+=treeSpacing){
   const x=gx+(hash(gx,gz)-.5)*29,z=gz+(hash(gx+17,gz-9)-.5)*29;
   if(Math.hypot(x,z)<30)continue;
   // Keep the principal route and the Gilderien clearing readable.
@@ -120,7 +122,7 @@ for(let gx=-850;gx<=1050;gx+=64){
   const scale=h/100,rot=hash(gx-3,gz+8)*Math.PI*2;
   dummy.position.set(x,terrainY(x,z),z);dummy.rotation.set(0,rot,0);dummy.scale.set(scale, h, scale);dummy.updateMatrix();trunkMesh.setMatrixAt(treeIndex,dummy.matrix);
   // Roots are individually instanced and radiate 10–18 m from the trunk.
-  for(let r=0;r<6;r++){const ang=rot+r*Math.PI/3+.18;dummy.position.set(x,terrainY(x,z),z);dummy.rotation.set(0,ang,0);dummy.scale.set(1.0+hash(gx+r,gz)*.4,1,1.0+hash(gx,gz+r)*.4);dummy.updateMatrix();rootMesh.setMatrixAt(rootIndex++,dummy.matrix);}
+  for(let r=0;r<rootRays;r++){const ang=rot+r*Math.PI*2/rootRays+.18;dummy.position.set(x,terrainY(x,z),z);dummy.rotation.set(0,ang,0);dummy.scale.set(1.0+hash(gx+r,gz)*.4,1,1.0+hash(gx,gz+r)*.4);dummy.updateMatrix();rootMesh.setMatrixAt(rootIndex++,dummy.matrix);}
   const crownY=[.81,.87,.93,.975], crownR=[19,16,12,7], crownH=[21,18,14,9];
   for(let c=0;c<4;c++){dummy.position.set(x,terrainY(x,z)+h*crownY[c],z);dummy.rotation.set(0,rot+c*.7,0);const v=hash(gx+c*11,gz-c*7);const r=crownR[c]*(.88+v*.24);dummy.scale.set(r,crownH[c]*(.9+v*.16),r*(.8+hash(gx,gz+c)*.25));dummy.updateMatrix();crownMeshes[c].setMatrixAt(treeIndex,dummy.matrix);}
   treePositions.push({x,z,r:5.8});
@@ -162,7 +164,7 @@ document.addEventListener('keyup',e=>keys[e.code]=false);
 renderer.domElement.addEventListener('click',()=>{if(started&&!isTouch&&renderer.domElement.requestPointerLock)renderer.domElement.requestPointerLock();});
 document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
 document.addEventListener('mousemove',e=>{if(!locked)return;player.yaw-=e.movementX*.0022;player.pitch=clamp(player.pitch-e.movementY*.0018,-1.2,1.2);});
-document.getElementById('enter').addEventListener('click',()=>{started=true;document.getElementById('intro').style.display='none';if(!isTouch&&renderer.domElement.requestPointerLock)renderer.domElement.requestPointerLock();});
+document.getElementById('enter').addEventListener('click',()=>{started=true;document.getElementById('intro').style.display='none';if(isTouch)document.getElementById('hint').textContent='JOYSTICK · ARRASTE À DIREITA PARA OLHAR · CORRER · PULAR';if(!isTouch&&renderer.domElement.requestPointerLock)renderer.domElement.requestPointerLock();});
 const stick=document.getElementById('stick'),knob=document.getElementById('knob'),lookzone=document.getElementById('lookzone');
 let stickId=null,stickVec={x:0,y:0},lookId=null,lastLook=null;
 stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);moveStick(e);});
